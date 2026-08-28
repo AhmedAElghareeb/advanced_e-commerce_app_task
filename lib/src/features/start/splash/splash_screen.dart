@@ -1,12 +1,9 @@
-import 'package:base_structure/src/core/components/buttons/custom_loading_button_widget.dart';
-import 'package:base_structure/src/core/helpers/loction_bg_service.dart';
-import 'package:base_structure/src/core/utils/app_toast.dart';
-import 'package:easy_localization/easy_localization.dart';
+import 'package:advanced_ecommerce_app_task/src/core/navigation/app_routes.dart';
+import 'package:advanced_ecommerce_app_task/src/core/utils/app_theme/app_colors.dart';
+import 'package:advanced_ecommerce_app_task/src/core/components/text_widget/custom_text_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:fluttertoast/fluttertoast.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:location/location.dart';
-import 'package:permission_handler/permission_handler.dart' as perm;
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -16,123 +13,47 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-  LatLng? lastSentPosition;
-  LocationData? currentLocation;
-  bool trackingEnabled = false;
-  bool showPermissionRequestUI = false;
-
   @override
   void initState() {
     super.initState();
-    _handlePermissions();
+    _navigateNext();
   }
 
-  Future<void> _handlePermissions() async {
-    await LocationBackgroundService.handlePermission(
-      onError: (message) => _showPermissionError(message),
-      onTrackingStart: () => _startTracking(),
-    );
-  }
-
-  void _startTracking() {
-    try {
-      LocationBackgroundService.startSubscription(
-        onUpdate: (location) => _updateLocation(location),
-        onError: (e) {
-          trackingEnabled = false;
-          _showToast('failedToStartTracking'.tr());
-        },
-      );
-      trackingEnabled = true;
-      setState(() {});
-    } catch (e) {
-      trackingEnabled = false;
-      _showToast('failedToStartTracking'.tr());
-    }
-  }
-
-  void _updateLocation(LocationData location) {
-    currentLocation = location;
-    lastSentPosition = LatLng(location.latitude!, location.longitude!);
-  }
-
-  void _showPermissionError(String message) {
-    showPermissionRequestUI = true;
-    _showToast(message);
-    setState(() {});
-  }
-
-  void _showToast(String message) {
-    debugPrint(message);
-    Fluttertoast.showToast(
-      msg: message,
-      gravity: ToastGravity.BOTTOM,
-      toastLength: Toast.LENGTH_LONG,
-      backgroundColor: Colors.red,
-      textColor: Colors.white,
-    );
-  }
-
-  void setShowPermissionUI(bool value) {
-    showPermissionRequestUI = value;
-    setState(() {});
-  }
-
-  Future<void> checkAndRequestLocationPermission() async {
-    final status = await perm.Permission.location.status;
-
-    if (status.isGranted) {
-      await _handlePermissions();
-    } else if (status.isDenied) {
-      final requestResult = await perm.Permission.location.request();
-      if (requestResult.isGranted) {
-        await _handlePermissions();
-      } else {
-        setShowPermissionUI(true);
+  void _navigateNext() {
+    Future.delayed(const Duration(seconds: 2), () {
+      if (mounted) {
+        context.go(AppRoutes.products);
       }
-    } else if (status.isPermanentlyDenied) {
-      setShowPermissionUI(true);
-      _showToast("locationPermissionPermanentlyDenied".tr());
-      await perm.openAppSettings();
-    } else {
-      setShowPermissionUI(true);
-    }
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.white,
       body: Center(
-        child: Padding(
-          padding: EdgeInsetsDirectional.symmetric(
-            horizontal: 24,
-            vertical: 100,
-          ),
-          child: Column(
-            children: [
-              LoadingButton(
-                title: 'Start Location Tracking',
-                margin: EdgeInsets.zero,
-                onTap: () async {
-                  await Future.delayed(const Duration(seconds: 3)).then((_) {
-                    _handlePermissions();
-                    AppToast.showSuccess('Start Tracking Stopped');
-                  });
-                },
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              Icons.shopping_bag_outlined,
+              size: 80.sp,
+              color: AppColors.grey,
+            ),
+            SizedBox(height: 16.h),
+            CustomText.headlineLarge(
+              'WooCommerce Sim',
+              textStyle: Theme.of(context).textTheme.headlineLarge?.copyWith(
+                color: AppColors.grey,
+                fontSize: 24.sp,
+                fontWeight: FontWeight.bold,
               ),
-              const SizedBox(height: 20),
-              LoadingButton(
-                title: 'Stop Location Tracking',
-                margin: EdgeInsets.zero,
-                onTap: () async {
-                  await Future.delayed(const Duration(seconds: 3)).then((_) {
-                    LocationBackgroundService.stopLocationTracking();
-                    AppToast.showSuccess('Location Tracking Stopped');
-                  });
-                },
-              ),
-            ],
-          ),
+            ),
+            SizedBox(height: 8.h),
+            CircularProgressIndicator(
+              valueColor: AlwaysStoppedAnimation<Color>(AppColors.grey),
+            ),
+          ],
         ),
       ),
     );

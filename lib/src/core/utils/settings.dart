@@ -1,9 +1,9 @@
 import 'dart:convert';
 
-import 'package:base_structure/src/core/constants/cache_constants.dart';
-import 'package:base_structure/src/core/helpers/prefs_helper.dart';
-import 'package:base_structure/src/core/network/models/user_model.dart';
-import 'package:base_structure/src/core/network/models/user_response_model.dart';
+import 'package:advanced_ecommerce_app_task/src/core/constants/cache_constants.dart';
+import 'package:advanced_ecommerce_app_task/src/core/helpers/prefs_helper.dart';
+import 'package:advanced_ecommerce_app_task/src/core/network/models/user_model.dart';
+import 'package:advanced_ecommerce_app_task/src/core/network/models/user_response_model.dart';
 import 'package:easy_localization/easy_localization.dart';
 
 abstract class Settings {

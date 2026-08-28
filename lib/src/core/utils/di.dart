@@ -1,8 +1,8 @@
-﻿import 'package:base_structure/src/core/navigation/app_router.dart';
-import 'package:base_structure/src/core/network/api_endpoints.dart';
-import 'package:base_structure/src/core/utils/interceptor.dart';
-import 'package:base_structure/src/core/utils/settings.dart';
-import 'package:base_structure/src/features/auth/data/service/auth_services.dart';
+import 'package:advanced_ecommerce_app_task/src/core/navigation/app_router.dart';
+import 'package:advanced_ecommerce_app_task/src/core/network/api_endpoints.dart';
+import 'package:advanced_ecommerce_app_task/src/core/utils/interceptor.dart';
+import 'package:advanced_ecommerce_app_task/src/core/utils/settings.dart';
+import 'package:advanced_ecommerce_app_task/src/features/products/data/service/products_service.dart';
 import 'package:dio/dio.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:file_picker/file_picker.dart';
@@ -32,6 +32,9 @@ Future<void> setupDi() async {
               BaseOptions(
                 baseUrl: ApiEndpoints.baseUrl,
                 contentType: 'application/json',
+                connectTimeout: const Duration(seconds: 8),
+                receiveTimeout: const Duration(seconds: 8),
+                sendTimeout: const Duration(seconds: 8),
                 headers: {
                   'Accept-Language':
                       (navigatorKey.currentContext!.locale.languageCode == 'ar')
@@ -54,6 +57,9 @@ Future<void> setupDi() async {
         BaseOptions(
           baseUrl: ApiEndpoints.baseUrl,
           contentType: 'application/json',
+          connectTimeout: const Duration(seconds: 8),
+          receiveTimeout: const Duration(seconds: 8),
+          sendTimeout: const Duration(seconds: 8),
           headers: {
             'Accept-Language':
                 (navigatorKey.currentContext!.locale.languageCode == 'ar')
@@ -83,7 +89,7 @@ class LanguageInterceptor extends Interceptor {
 /// Service && Cubit
 
 void setupServiceDi() {
-  di.registerLazySingleton<AuthServicesImpl>(() => AuthServicesImpl());
+  di.registerLazySingleton<ProductsServiceImpl>(() => ProductsServiceImpl());
 
   /// add more service here
 }

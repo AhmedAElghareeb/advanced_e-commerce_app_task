@@ -1,5 +1,5 @@
-import 'package:base_structure/src/core/components/buttons/filter_button_widget.dart';
-import 'package:base_structure/src/core/components/buttons/popup_menu_button_widget.dart';
+import 'package:advanced_ecommerce_app_task/src/core/components/buttons/filter_button_widget.dart';
+import 'package:advanced_ecommerce_app_task/src/core/components/buttons/popup_menu_button_widget.dart';
 import 'package:flutter/material.dart';
 
 class FilterOptionDdlWidget<T> extends StatelessWidget {

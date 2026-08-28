@@ -1,5 +1,3 @@
-import 'package:base_structure/src/core/navigation/app_router.dart';
-import 'package:base_structure/src/core/navigation/app_routes.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 
@@ -49,7 +47,7 @@ class AppInterceptor extends Interceptor {
     ) {
       if (!isUnauthorized) {
         isUnauthorized = true;
-        AppRouter.go(AppRoutes.login);
+        // AppRouter.go(AppRoutes.login);
       }
       return;
     }

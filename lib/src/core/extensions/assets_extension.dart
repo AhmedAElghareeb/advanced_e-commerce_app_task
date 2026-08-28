@@ -1,4 +1,4 @@
-import 'package:base_structure/src/core/helpers/assets_helper.dart';
+import 'package:advanced_ecommerce_app_task/src/core/helpers/assets_helper.dart';
 
 extension AssetsExtension on String {
   String addImageAsset() {

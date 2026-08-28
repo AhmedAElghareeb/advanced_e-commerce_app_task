@@ -1,5 +1,5 @@
-import 'package:base_structure/src/core/constants/cache_constants.dart';
-import 'package:base_structure/src/core/helpers/prefs_helper.dart';
+import 'package:advanced_ecommerce_app_task/src/core/constants/cache_constants.dart';
+import 'package:advanced_ecommerce_app_task/src/core/helpers/prefs_helper.dart';
 
 class LanguageManager {
   static String _currentLang = 'ar';

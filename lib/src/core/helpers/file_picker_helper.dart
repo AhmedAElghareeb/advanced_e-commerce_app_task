@@ -1,4 +1,4 @@
-import 'package:base_structure/src/core/utils/di.dart';
+import 'package:advanced_ecommerce_app_task/src/core/utils/di.dart';
 import 'package:file_picker/file_picker.dart';
 
 abstract class FilePickerHelper {

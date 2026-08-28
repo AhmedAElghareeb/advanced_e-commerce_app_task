@@ -1,9 +1,8 @@
-import 'package:base_structure/src/core/navigation/app_routes.dart';
-import 'package:base_structure/src/core/utils/app_toast.dart';
-import 'package:base_structure/src/features/auth/presentation/login/login_screen.dart';
-import 'package:base_structure/src/features/layout/layout_screen.dart';
-import 'package:base_structure/src/features/start/on_boarding/on_boarding_screen.dart';
-import 'package:base_structure/src/features/start/splash/splash_screen.dart';
+import 'package:advanced_ecommerce_app_task/src/core/navigation/app_routes.dart';
+import 'package:advanced_ecommerce_app_task/src/core/utils/app_toast.dart';
+import 'package:advanced_ecommerce_app_task/src/features/cart/presentation/screens/cart_screen.dart';
+import 'package:advanced_ecommerce_app_task/src/features/products/presentation/screens/products_screen.dart';
+import 'package:advanced_ecommerce_app_task/src/features/start/splash/splash_screen.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -12,9 +11,7 @@ import 'package:go_router/go_router.dart';
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
 class AppRouter {
-  // static GoRouter createRouter(GoRouter router) {
-  //   return router;
-  // }
+  static GoRouter createRouter(GoRouter router) => router;
 
   static GoRouter get _router => GoRouter.of(navigatorKey.currentContext!);
 
@@ -40,9 +37,8 @@ class AppRouter {
     if (_router.canPop()) {
       _router.pop<T>(result);
     } else {
-      go(AppRoutes.layout, extra: {'index': 0});
+      // go(AppRoutes.layout, extra: {'index': 0});
     }
-    // GoRouter.of(NavigationService.currentContext!).pop<T>(result);
   }
 
   static void safePop<T extends Object?>([T? result]) {
@@ -51,8 +47,8 @@ class AppRouter {
     }
   }
 
-  static void goToLayout({int index = 0}) =>
-      go(AppRoutes.layout, extra: {'index': index});
+  // static void goToLayout({int index = 0}) =>
+  //     go(AppRoutes.layout, extra: {'index': index});
 
   static final GoRouter router = GoRouter(
     navigatorKey: navigatorKey,
@@ -71,29 +67,18 @@ class AppRouter {
             const MaterialPage(key: ValueKey('splash'), child: SplashScreen()),
       ),
       GoRoute(
-        path: AppRoutes.onBoarding,
-        name: 'onBoarding',
+        path: AppRoutes.products,
+        name: 'products',
         pageBuilder: (context, state) => const MaterialPage(
-          key: ValueKey('onBoarding'),
-          child: OnBoardingScreen(),
+          key: ValueKey('products'),
+          child: ProductsScreen(),
         ),
       ),
       GoRoute(
-        path: AppRoutes.layout,
-        name: 'layout',
-        pageBuilder: (context, state) {
-          final data = state.extra as Map<String, dynamic>;
-          return MaterialPage(
-            key: const ValueKey('layout'),
-            child: LayoutScreen(index: data['index'] as int),
-          );
-        },
-      ),
-      GoRoute(
-        path: AppRoutes.login,
-        name: 'login',
+        path: AppRoutes.cart,
+        name: 'cart',
         pageBuilder: (context, state) =>
-            const MaterialPage(key: ValueKey('login'), child: LoginScreen()),
+            const MaterialPage(key: ValueKey('cart'), child: CartScreen()),
       ),
     ],
   );
@@ -119,7 +104,7 @@ class DoubleBackLogic {
     }
   }
 
-  static void _removeExitToast() {
+  static void removeExitToast() {
     _exitToast?.remove();
     _exitToast = null;
   }

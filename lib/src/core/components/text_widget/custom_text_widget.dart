@@ -1,4 +1,4 @@
-import 'package:base_structure/src/core/navigation/app_router.dart';
+import 'package:advanced_ecommerce_app_task/src/core/navigation/app_router.dart';
 import 'package:flutter/material.dart';
 
 /// Custom text widget with theme-aware styling

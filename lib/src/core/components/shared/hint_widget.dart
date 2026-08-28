@@ -1,5 +1,5 @@
-import 'package:base_structure/src/core/components/assets_widgets/svg_image_widget.dart';
-import 'package:base_structure/src/core/components/text_widget/custom_text_widget.dart';
+import 'package:advanced_ecommerce_app_task/src/core/components/assets_widgets/svg_image_widget.dart';
+import 'package:advanced_ecommerce_app_task/src/core/components/text_widget/custom_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 

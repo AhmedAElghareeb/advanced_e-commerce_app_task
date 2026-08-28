@@ -38,8 +38,7 @@
     "password_no_digit": "يجب أن تحتوي كلمة المرور على رقم واحد على الأقل",
     "required": "*مطلوب",
     "choose": "اختر",
-    "maxSize": "",
-    "": ""
+    "maxSize": ""
   },
   "payment": "الدفع",
   "search": "ابحث",
@@ -50,8 +49,7 @@
     "fullName": "الاسم بالكامل",
     "phone": "رقم الجوال",
     "firstName": "الاسم الأول",
-    "lastName": "الاسم الاخير",
-    "": ""
+    "lastName": "الاسم الاخير"
   },
   "loading": "جاري التحمل...",
   "select_file": "اختر من",
@@ -83,8 +81,25 @@
     "ConnectionErrorFailure": "خطأ في الاتصال",
     "SendTimeoutFailure": "انتهت مهلة الإرسال",
     "ReceiveTimeoutFailure": "انتهت مهلة الاستقبال",
-    "CancelRequestFailure": "تم إلغاء الطلب",
-    "": ""
+    "CancelRequestFailure": "تم إلغاء الطلب"
   },
-  "": ""
+  "products": "المنتجات",
+  "categories": "الأقسام",
+  "all": "الكل",
+  "addToCart": "إضافة إلى السلة",
+  "cart": "السلة",
+  "yourCart": "سلتك",
+  "total": "الإجمالي",
+  "totalItems": "عدد العناصر",
+  "remove": "إزالة",
+  "noProductsFound": "لم يتم العثور على منتجات",
+  "noCategoriesFound": "لم يتم العثور على أقسام",
+  "cartIsEmpty": "سلة التسوق فارغة",
+  "continueShopping": "مواصلة التسوق",
+  "somethingWentWrong": "حدث خطأ ما",
+  "loadingProducts": "جاري تحميل المنتجات...",
+  "noMoreProducts": "لا توجد المزيد من المنتجات",
+  "paymentSuccess": "تمت عملية الدفع بنجاح!",
+  "offlineModeWarning": "أنت تتصفح أوفلاين. اتصل بالإنترنت للحصول على منتجات جديدة.",
+  "cartCleared": "تم تفريغ السلة بنجاح"
 }

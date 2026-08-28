@@ -1,8 +1,9 @@
-import 'package:base_structure/src/core/constants/app_const.dart';
-import 'package:base_structure/src/core/navigation/app_router.dart';
-import 'package:base_structure/src/core/utils/app_theme/app_colors.dart';
-import 'package:base_structure/src/core/utils/app_theme/app_theme.dart';
-import 'package:base_structure/src/core/utils/app_theme/theme_provider.dart';
+import 'package:advanced_ecommerce_app_task/src/core/constants/app_const.dart';
+import 'package:advanced_ecommerce_app_task/src/core/navigation/app_router.dart';
+import 'package:advanced_ecommerce_app_task/src/core/utils/app_theme/app_colors.dart';
+import 'package:advanced_ecommerce_app_task/src/core/utils/app_theme/app_theme.dart';
+import 'package:advanced_ecommerce_app_task/src/core/utils/app_theme/theme_provider.dart';
+import 'package:advanced_ecommerce_app_task/src/features/cart/cubit/cart_cubit.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -40,8 +41,11 @@ class _MyAppState extends State<MyApp> {
       minTextAdapt: true,
       splitScreenMode: true,
       ensureScreenSize: true,
-      builder: (cx, child) => BlocProvider(
-        create: (context) => ThemeCubit()..init(),
+      builder: (cx, child) => MultiBlocProvider(
+        providers: [
+          BlocProvider(create: (context) => ThemeCubit()..init()),
+          BlocProvider(create: (context) => CartCubit()),
+        ],
         child: BlocBuilder<ThemeCubit, ThemeState>(
           builder: (context, themeState) => RefreshConfiguration(
             headerBuilder: () => const MaterialClassicHeader(),
@@ -75,12 +79,21 @@ class _MyAppState extends State<MyApp> {
               localizationsDelegates: context.localizationDelegates,
               supportedLocales: context.supportedLocales,
               locale: context.locale,
-              builder: (context, child) => MediaQuery(
-                data: MediaQuery.of(
-                  context,
-                ).copyWith(textScaler: const TextScaler.linear(1.0)),
-                child: child!,
-              ),
+              builder: (context, child) {
+                final mediaQuery = MediaQuery.of(context);
+                return MediaQuery(
+                  data: mediaQuery.copyWith(
+                    textScaler: const TextScaler.linear(1.0),
+                    padding: mediaQuery.padding.copyWith(bottom: 0),
+                  ),
+                  child: SafeArea(
+                    top: false,
+                    bottom: true,
+                    maintainBottomViewPadding: true,
+                    child: child!,
+                  ),
+                );
+              },
             ),
           ),
         ),

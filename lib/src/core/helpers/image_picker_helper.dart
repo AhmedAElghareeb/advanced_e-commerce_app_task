@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:base_structure/src/core/utils/di.dart';
+import 'package:advanced_ecommerce_app_task/src/core/utils/di.dart';
 import 'package:image_picker/image_picker.dart';
 
 abstract class ImagePickerHelper {

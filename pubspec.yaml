@@ -1,5 +1,5 @@
-name: base_structure
-description: "Base Structure.!!"
+name: advanced_ecommerce_app_task
+description: "description"
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -26,6 +26,8 @@ dependencies:
   # Storage
   shared_preferences: ^2.5.3
   flutter_secure_storage: ^10.0.0
+  sqflite: ^2.4.0
+  connectivity_plus: ^6.0.5
   # Routes
   go_router: ^17.0.0
   # Responsive
@@ -35,6 +37,7 @@ dependencies:
   # Refresh
   pull_to_refresh: ^2.0.0
   # ui
+  cached_network_image: ^3.4.1
   transparent_image: ^2.0.1
   flutter_svg: ^2.2.3
   async_button_handler: ^0.1.0+2

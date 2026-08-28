@@ -1,5 +1,5 @@
-import 'package:base_structure/src/core/components/text_widget/custom_text_widget.dart';
-import 'package:base_structure/src/core/utils/app_theme/app_colors.dart';
+import 'package:advanced_ecommerce_app_task/src/core/components/text_widget/custom_text_widget.dart';
+import 'package:advanced_ecommerce_app_task/src/core/utils/app_theme/app_colors.dart';
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';

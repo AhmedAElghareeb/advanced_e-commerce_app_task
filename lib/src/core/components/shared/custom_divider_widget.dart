@@ -1,4 +1,4 @@
-import 'package:base_structure/src/core/utils/app_spaces.dart';
+import 'package:advanced_ecommerce_app_task/src/core/utils/app_spaces.dart';
 import 'package:flutter/material.dart';
 
 class CustomDividerWidget extends StatelessWidget {

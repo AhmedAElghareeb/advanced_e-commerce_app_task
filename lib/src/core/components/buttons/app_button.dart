@@ -1,5 +1,5 @@
 import 'package:async_button_handler/async_button_handler.dart';
-import 'package:base_structure/src/core/components/text_widget/custom_text_widget.dart';
+import 'package:advanced_ecommerce_app_task/src/core/components/text_widget/custom_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';

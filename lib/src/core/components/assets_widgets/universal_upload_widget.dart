@@ -1,12 +1,12 @@
 import 'dart:io';
 
-import 'package:base_structure/src/core/components/assets_widgets/image_widget.dart';
-import 'package:base_structure/src/core/components/text_widget/custom_text_widget.dart';
-import 'package:base_structure/src/core/extensions/assets_extension.dart';
-import 'package:base_structure/src/core/helpers/file_compression_helper.dart';
-import 'package:base_structure/src/core/utils/app_spaces.dart';
-import 'package:base_structure/src/core/utils/app_theme/app_colors.dart';
-import 'package:base_structure/src/core/utils/app_toast.dart';
+import 'package:advanced_ecommerce_app_task/src/core/components/assets_widgets/image_widget.dart';
+import 'package:advanced_ecommerce_app_task/src/core/components/text_widget/custom_text_widget.dart';
+import 'package:advanced_ecommerce_app_task/src/core/extensions/assets_extension.dart';
+import 'package:advanced_ecommerce_app_task/src/core/helpers/file_compression_helper.dart';
+import 'package:advanced_ecommerce_app_task/src/core/utils/app_spaces.dart';
+import 'package:advanced_ecommerce_app_task/src/core/utils/app_theme/app_colors.dart';
+import 'package:advanced_ecommerce_app_task/src/core/utils/app_toast.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:file_picker/file_picker.dart';

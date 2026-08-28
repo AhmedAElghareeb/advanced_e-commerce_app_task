@@ -1,4 +1,4 @@
-import 'package:base_structure/src/core/network/models/pagination_model.dart';
+import 'package:advanced_ecommerce_app_task/src/core/network/models/pagination_model.dart';
 
 class ApiResponseModel<T> {
   final String? code;

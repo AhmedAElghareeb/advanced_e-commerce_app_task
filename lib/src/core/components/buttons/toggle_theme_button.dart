@@ -1,5 +1,5 @@
-import 'package:base_structure/src/core/utils/app_theme/app_colors.dart';
-import 'package:base_structure/src/core/utils/app_theme/theme_provider.dart';
+import 'package:advanced_ecommerce_app_task/src/core/utils/app_theme/app_colors.dart';
+import 'package:advanced_ecommerce_app_task/src/core/utils/app_theme/theme_provider.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

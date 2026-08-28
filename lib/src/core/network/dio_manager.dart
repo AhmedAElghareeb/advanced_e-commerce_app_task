@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:base_structure/src/core/utils/di.dart';
+import 'package:advanced_ecommerce_app_task/src/core/utils/di.dart';
 import 'package:dio/dio.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';

@@ -1,9 +1,9 @@
-import 'package:base_structure/src/core/helpers/prefs_helper.dart';
-import 'package:base_structure/src/core/language/language_helper/language_helper.dart';
-import 'package:base_structure/src/core/language/language_helper/language_manager.dart';
-import 'package:base_structure/src/core/network/bloc_observer.dart';
-import 'package:base_structure/src/core/utils/di.dart';
-import 'package:base_structure/src/features/app.dart';
+import 'package:advanced_ecommerce_app_task/src/core/helpers/prefs_helper.dart';
+import 'package:advanced_ecommerce_app_task/src/core/language/language_helper/language_helper.dart';
+import 'package:advanced_ecommerce_app_task/src/core/language/language_helper/language_manager.dart';
+import 'package:advanced_ecommerce_app_task/src/core/network/bloc_observer.dart';
+import 'package:advanced_ecommerce_app_task/src/core/utils/di.dart';
+import 'package:advanced_ecommerce_app_task/src/features/app.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
